@@ -1,16 +1,22 @@
 services:
   qr-code-studio:
     build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: qr-code-studio
+      context: . # Usa a pasta do projeto como contexto do build.
+      dockerfile: Dockerfile # Lê as instruções de build deste arquivo.
+      target: development # Usa o estágio de desenvolvimento do Dockerfile.
+
+    container_name: qr-code-studio # Nome fácil de identificar para o container.
+
     ports:
-      - "3000:3000"
+      - "3000:3000" # Acessa o servidor do container em http://localhost:3000.
+
     environment:
-      - NODE_ENV=development
-      - HOST=0.0.0.0
-      - PORT=3000
+      NODE_ENV: development # Ativa o modo de desenvolvimento.
+      HOST: 0.0.0.0 # Permite que o servidor seja acessado fora do container.
+      PORT: 3000 # Porta do servidor Nuxt.
+
     volumes:
-      - .:/app
-      - /app/node_modules
-    restart: unless-stopped
+      - .:/app # Compartilha os arquivos locais com o container para hot reload.
+      - /app/node_modules # Mantém as dependências do container fora do volume local.
+
+    restart: unless-stopped # Reinicia após falha, mas respeita uma parada manual.

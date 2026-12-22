@@ -10,7 +10,6 @@ import {
 const qrProvider: QrProvider = {
   generate: generateQrWithQrServer
 }
-
 export default defineEventHandler(async (event) => {
   // pego a query...
   const query = getQuery(event)
