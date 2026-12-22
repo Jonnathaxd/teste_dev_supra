@@ -6,12 +6,19 @@ export default defineNuxtConfig({
 
   modules: [
     '@pinia/nuxt',
-    '@nuxt/eslint'
+    '@nuxt/eslint',
+    '@nuxtjs/tailwindcss'
   ],
 
   typescript: {
     strict: true,
     typeCheck: true
+  },
+
+  vite: {
+    optimizeDeps: {
+      include: ['zod']
+    }
   },
 
   app: {
