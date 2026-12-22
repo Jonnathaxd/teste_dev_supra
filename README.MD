@@ -92,3 +92,9 @@ As imagens não são armazenadas no `localStorage`; as miniaturas e os downloads
 ## Rotas
 
 - `GET /api/qr`: gera e retorna a imagem do QR Code a partir dos parâmetros fornecidos.
+
+## Demonstração
+
+A aplicação está disponível em produção no Render:
+
+[https://qr-code-studio-9yrw.onrender.com/](https://qr-code-studio-9yrw.onrender.com/)
